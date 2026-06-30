@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+/* Dark / editorial design tokens (spec 05). Semantic — components use these, never
+   raw hex/oklch. A single cyan accent reads as "retrieval / signal". */
+@theme {
+  --color-bg: oklch(0.16 0.005 255);
+  --color-surface: oklch(0.2 0.006 255);
+  --color-surface-2: oklch(0.24 0.007 255);
+  --color-border: oklch(0.32 0.008 255);
+  --color-ink: oklch(0.96 0.004 255);
+  --color-muted: oklch(0.68 0.01 255);
+  --color-faint: oklch(0.5 0.01 255);
+
+  --color-accent: oklch(0.8 0.13 210); /* retrieval cyan */
+  --color-accent-ink: oklch(0.2 0.04 210);
+
+  --color-hit: oklch(0.78 0.17 150); /* relevant / on-target green */
+  --color-miss: oklch(0.66 0.2 25); /* irrelevant / miss red */
+
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Fira Code', monospace;
+
+  --radius: 0.75rem;
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  background:
+    radial-gradient(1100px 600px at 50% -10%, oklch(0.22 0.02 210 / 0.18), transparent 70%),
+    var(--color-bg);
+}
+
+/* Score meters animate via transform: scaleX (not width) — motion hard rule. */
+.meter-fill {
+  transform-origin: left center;
+  transition: transform 0.28s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter-fill {
+    transition: none;
+  }
+}
